@@ -1,7 +1,4 @@
-﻿using System.ComponentModel.Design;
-using System.Security.Principal;
-using System.Xml.Linq;
-using static System.Runtime.InteropServices.JavaScript.JSType;
+﻿using System;
 
 namespace BankApplication
 {
@@ -11,214 +8,98 @@ namespace BankApplication
         {
             Console.WriteLine("UNI BANK");
 
-            message();
-            Showmenu();
+            Message();
+            ShowMenu();
 
             BankAccount account1 = new BankAccount("Thulasi", "2345", 4000);
             BankAccount account2 = new BankAccount("Roshni", "1234", 5000);
-            BankAccount account3 = new BankAccount("Pirai", "5678", 2000);
-            BankAccount account4 = new BankAccount("Setha", "6789", 3500);
 
-            account1.accountobject();
-            account2.accountobject();
+            account1.AccountObject();
+            account2.AccountObject();
 
-            Console.WriteLine("************");
+            Console.WriteLine("****************");
 
+           
+            account1.DepositLogic();
+            account2.DepositLogic();
 
-            account1.depositlogic();
-            account2.depositlogic();    
+            Console.WriteLine("****************");
 
-            Console.WriteLine("************");
+            account1.WithdrawLogic();
+            account2.WithdrawLogic();
 
-            account1.withdrawallogic();
-            account2.withdrawallogic();
+            Console.WriteLine("****************");
 
-            Console.WriteLine("************");
-
-            account1.getbalance();
-
-
-
-
-            Console.Write("Bank Name");
-            string name = Console.ReadLine();
-
+            account1.GetBalance();
 
             Console.WriteLine();
-
-            Console.Write("Enter the account holder name");
-            string account = Console.ReadLine();
-
-
-            Console.WriteLine();
-
-            Console.Write(" Enter the Account Number");
-            string number = Console.ReadLine();
-
-
-            Console.WriteLine();
-
-            Console.Write("Enter the balance");
-            decimal balance = Convert.ToDecimal(Console.ReadLine());
-            Console.WriteLine(balance.ToString("F2"));
-
-
-            Console.WriteLine();
-
-            Console.Write("Enter the user name");
-            string user = Console.ReadLine();
-
-
-            Console.Write("Hi" + " " + user);
-            Console.WriteLine();
-
-
-            Console.Write("Enter the opening balance");
-            decimal openingbalance = Convert.ToDecimal(Console.ReadLine());
-
-            Console.WriteLine();
-
-            accountdetails(name,account,number,balance);
-
-            Console.Clear();
+            account1.ShowTransactions();
 
             bool exit = false;
+
             while (!exit)
             {
+                ShowMenu();
 
+                Console.Write("Choose an option: ");
 
-                Console.WriteLine("");
-
-                Console.WriteLine("choose an option from the menu");
-                int option;
-
-                if (!int.TryParse(Console.ReadLine(), out option))
+                if (!int.TryParse(Console.ReadLine(), out int option))
                 {
-                    Console.WriteLine("Invalid Input please enter a number");
+                    Console.WriteLine("Invalid input.");
                     continue;
                 }
-
-                Console.WriteLine();
 
                 switch (option)
                 {
                     case 1:
-                        Console.WriteLine("Account details ");
-                        Console.WriteLine(" account holder : " + account);
-                        Console.WriteLine(" Account number : " + number);
-                        Console.WriteLine("  Account balance : " + balance.ToString("F2"));
+                        account1.AccountObject();
                         break;
+
                     case 2:
-                        Console.WriteLine("Check balance : " + balance.ToString("F2"));
+                        account1.GetBalance();
                         break;
+
                     case 3:
-                        Console.WriteLine("Deposit process");
-                        depositlogic(ref balance);
+                        account1.DepositLogic();
                         break;
+
                     case 4:
-                        Console.WriteLine("Withdraw process");
-                        withdrawallogic(ref balance);
+                        account1.WithdrawLogic();
                         break;
                     case 5:
-                        Console.WriteLine("Exit");
+                        account1.ShowTransactions();
+                        break;
+                    case 6:
+                        Console.WriteLine("Thank you for using UNI BANK.");
                         exit = true;
                         break;
 
                     default:
-                        Console.WriteLine("You Entered an invalid option");
+                        Console.WriteLine("Invalid option.");
                         break;
-
                 }
 
-                Console.WriteLine("press any key to continue");
+                Console.WriteLine("\nPress any key to continue...");
                 Console.ReadKey();
-
+                Console.Clear();
             }
-
-
-           
-
-            
-
-        static void message()
-        {
-            Console.WriteLine("=============");
-            Console.WriteLine("Welcome our Bank");
-            Console.WriteLine("=================");
         }
 
-        static void Showmenu()
+        static void Message()
         {
-        
-                    Console.WriteLine("Banking App");
-                    Console.WriteLine("1. View account");
-                    Console.WriteLine("2. Check Balance");
-                    Console.WriteLine("3. Deposit");
-                    Console.WriteLine("4. Withdraw");
-                    Console.WriteLine("5. Exit");
+            Console.WriteLine("====================");
+            Console.WriteLine("Welcome to UNI BANK");
+            Console.WriteLine("====================");
         }
 
-        static void  accountdetails(string name , string account , string number, decimal balance )
+        static void ShowMenu()
         {
-
-            Console.WriteLine(name);
-            Console.WriteLine("=================");
-            Console.WriteLine(account);
-            Console.WriteLine(number);
-            Console.WriteLine(balance);
-            Console.WriteLine("=================");
-
+            Console.WriteLine("\nBANK MENU");
+            Console.WriteLine("1. View Account");
+            Console.WriteLine("2. Check Balance");
+            Console.WriteLine("3. Deposit");
+            Console.WriteLine("4. Withdraw");
+            Console.WriteLine("5. Exit");
         }
-
-        static void depositlogic(ref decimal balance)
-        {
-
-            Console.Write("Enter the deposit amount");
-            decimal amount = Convert.ToDecimal(Console.ReadLine());
-
-            if (amount > 0)
-            {
-                balance = balance + amount;
-                Console.WriteLine("Deposit Successful");
-                Console.WriteLine("Ubdated balance :" + balance.ToString("F2"));
-            }
-            else
-            {
-                Console.WriteLine("Invalid amount");
-            }
-
-        }
-        static void withdrawallogic( ref decimal balance)
-        {
-
-                Console.Write("Enter the withdrawal amount");
-                decimal withdrawamount = Convert.ToDecimal(Console.ReadLine());
-
-                if (withdrawamount > 0)
-                {
-                    if (withdrawamount <= balance)
-                    {
-                        balance = balance - withdrawamount;
-                        Console.WriteLine("Withdrawal Successfully");
-                        Console.WriteLine("Remaining balance : " + withdrawamount.ToString("F2"));
-                    }
-                    else
-                    {
-                        Console.WriteLine("Insufficient balance");
-                    }
-
-                }
-                else
-                {
-                    Console.WriteLine("Invalid amount");
-                }
-
-
-            }
-
-        }
-
-
     }
-    }
-
+}
